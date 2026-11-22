@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Paperleaf — a quiet PDF reader</title>
+<meta name="description" content="A calm, e-ink style PDF reader. Upload your books, bookmark pages; everything stays in your browser." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e9e7df'/%3E%3Cpath d='M10 7h8l5 5v13H10z' fill='none' stroke='%231b1a17' stroke-width='1.5'/%3E%3Cpath d='M18 7v5h5' fill='none' stroke='%231b1a17' stroke-width='1.5'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div id="library" class="library">
+  <header class="masthead">
+    <div class="brand">
+      <h1>Paperleaf</h1>
+      <p class="tagline">A quiet PDF reader — your books never leave this browser</p>
+    </div>
+    <div class="masthead-actions">
+      <button id="night-btn" class="btn ghost" type="button">Night</button>
+      <button id="add-btn" class="btn primary" type="button">Add PDF</button>
+      <input id="file-input" type="file" accept="application/pdf,.pdf" multiple hidden />
+    </div>
+  </header>
+
+  <main class="shelf-wrap">
+    <div class="shelf-head">
+      <h2>Your shelf</h2>
+      <p id="shelf-count" class="caption"></p>
+    </div>
+
+    <div id="empty" class="empty" hidden>
+      <p class="empty-title">Your shelf is empty.</p>
+      <p class="empty-sub">Drop a PDF anywhere, or press <strong>Add PDF</strong>. Nothing is uploaded anywhere.</p>
+    </div>
+
+    <div id="shelf" class="shelf"></div>
+  </main>
+
+  <footer class="foot">
+    <span>Stored locally in this browser · no account, no upload</span>
+    <span class="foot-hint">b bookmark · t contents · f fullscreen</span>
+  </footer>
+</div>
+
+<div id="reader" class="reader" hidden>
+  <header class="toolbar">
+    <button id="back-btn" class="btn icon" type="button" aria-label="Back to shelf">&#8592;</button>
+    <div class="doc-head">
+      <h2 id="doc-title"></h2>
+      <p id="doc-sub" class="caption"></p>
+    </div>
+    <div class="toolbar-actions">
+      <button id="zoom-out" class="btn ghost" type="button" aria-label="Zoom out">&#8722;</button>
+      <span id="zoom-label" class="zoom-label">100%</span>
+      <button id="zoom-in" class="btn ghost" type="button" aria-label="Zoom in">+</button>
+      <button id="toc-btn" class="btn ghost" type="button">Contents</button>
+      <button id="mark-btn" class="btn ghost" type="button">Bookmark</button>
+      <button id="night-btn-reader" class="btn ghost" type="button">Night</button>
+    </div>
+  </header>
+
+  <div class="progress-line"><span id="progress-fill"></span></div>
+
+  <div class="reader-body">
+    <aside id="panel" class="panel" hidden>
+      <div class="panel-tabs">
+        <button class="tab is-active" data-tab="toc" type="button">Contents</button>
+        <button class="tab" data-tab="marks" type="button">Bookmarks</button>
+      </div>
+      <div id="toc-list" class="panel-list"></div>
+      <div id="marks-list" class="panel-list" hidden></div>
+      <p class="panel-hint">Your place and bookmarks are saved with the book.</p>
+    </aside>
+
+    <div id="pages" class="pages"></div>
+
+    <div id="hud" class="hud">
+      <span id="hud-page">1 / 1</span>
+      <span class="hud-sep"></span>
+      <span id="hud-pct">0%</span>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
