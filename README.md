@@ -15,3 +15,26 @@ Then open http://localhost:8080
 ## Deploy
 
 The site is plain static files (no build step), plus a vendored pdf.js in `vendor/`. GitHub Pages serves it from the repository root.
+
+---
+
+# Samjho (`samjho/`)
+
+A second product lives in this repo: **Samjho** (समझो — "understand") — an Unvibe-style AI code explainer for India. Select any code, press Ctrl+U, and get a plain-language explanation in Hindi, Hinglish, Tamil, Telugu, and more. Free beta first, browser version as fallback.
+
+The `samjho/` folder holds its product landing page: plain static files (HTML/CSS/JS, no build step), with a working browser demo mode, a 9-language switcher, and an OS-aware download section.
+
+## Run locally
+
+```
+cd samjho
+python3 -m http.server 8081
+```
+
+Then open http://localhost:8081
+
+## TODO before launch
+
+- Wire the waitlist form to a backend (Supabase `waitlist` table) — see the comment in `samjho/js/main.js`.
+- Point the download cards at real release URLs and publish SHA-256 checksums once beta builds exist.
+- Update `og:` meta tags with the deployed domain.

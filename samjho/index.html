@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Samjho — AI writes your code. Understand it in your language.</title>
+<meta name="description" content="Select any code, press Ctrl+U, and Samjho explains it in plain Hindi, Hinglish, Tamil, Telugu, or English. Built in Bengaluru. Free beta." />
+<meta name="theme-color" content="#f5f0e6" />
+<meta property="og:title" content="Samjho — AI likhta hai. Tum samjho." />
+<meta property="og:description" content="AI writes code faster than anyone can read it. Samjho explains any code you select — in your language, at your level. Free beta for Mac, Windows & browser." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 6h24v16H14l-6 6v-6H4z' fill='%23c65a1e'/%3E%3Ctext x='16' y='19' font-size='14' text-anchor='middle' fill='%23f5f0e6' font-family='serif'%3E%E0%A4%B8%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Beta strip -->
+<div class="betastrip">
+  <p>Beta 0.1 is in the oven — waitlist opens first. <a href="#get-beta">Get the beta &rarr;</a></p>
+</div>
+
+<!-- Nav -->
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Samjho home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M4 6h24v16H14l-6 6v-6H4z" fill="var(--saffron)"/>
+        <text x="16" y="19.5" font-size="13" text-anchor="middle" fill="var(--paper)" font-family="Georgia, serif">&#2360;</text>
+      </svg>
+      <span class="brand-name">Samjho</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#languages">Languages</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="btn ghost sm" type="button" id="try-demo-nav">Try demo</button>
+      <a class="btn primary sm" href="#get-beta" id="nav-get">Get the beta</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Free beta &middot; Mac, Windows &amp; browser &middot; Made in Bengaluru</p>
+    <h1>AI likhta hai.<br /><em>Tum samjho.</em></h1>
+    <p class="lede">Code now writes itself. Understanding it didn't get easier — especially in vivas, code reviews, and interviews. Samjho explains any code you select, in your language, at your level.</p>
+    <div class="hero-actions">
+      <a class="btn primary lg" href="#get-beta" id="cta-get">Get the beta</a>
+      <button class="btn ghost lg" type="button" id="try-demo-hero">Try it in the browser &rarr;</button>
+    </div>
+    <p class="hero-hint">Select code, press <kbd>Ctrl</kbd>+<kbd>U</kbd> <span class="muted">(&#8963;U on Mac, Ctrl+Alt+U on Windows)</span> — and actually learn what AI wrote for you.</p>
+  </div>
+
+  <!-- Product mock: editor pane + Samjho panel -->
+  <div class="hero-mock" aria-hidden="true">
+    <div class="mock-window">
+      <div class="mock-bar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="mock-title">viva.py — VS Code</span>
+      </div>
+      <div class="mock-body">
+        <pre class="mock-code"><code><span class="k">async function</span> <span class="f">retry</span>(fn, tries = <span class="n">3</span>) {
+  <span class="k">try</span> {
+    <span class="k">return</span> <span class="k">await</span> fn();
+  } <span class="k">catch</span> (err) {
+    <span class="k">if</span> (tries &lt;= <span class="n">1</span>) <span class="k">throw</span> err;
+    <span class="k">return</span> <span class="f">retry</span>(fn, tries - <span class="n">1</span>);
+  }
+}</code></pre>
+        <div class="mock-panel">
+          <div class="mock-panel-head">
+            <span class="mock-panel-brand">&#2360; Samjho</span>
+            <span class="mock-panel-lang" id="mock-lang">Hinglish</span>
+          </div>
+          <p class="mock-panel-text" id="mock-text"></p>
+          <div class="mock-panel-actions">
+            <button class="mock-btn" type="button" tabindex="-1">Ask why?</button>
+            <button class="mock-btn accent" type="button" tabindex="-1">Test me</button>
+            <button class="mock-btn" type="button" tabindex="-1">&#9825; Library</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="mock-caption">Selection &rarr; <kbd>Ctrl</kbd>+<kbd>U</kbd> &rarr; the why, in your language.</p>
+  </div>
+</section>
+
+<!-- Problem -->
+<section class="problem reveal">
+  <div class="wrap">
+    <p class="eyebrow">The problem</p>
+    <h2>India runs on AI-written code.<br /><span class="serif-it">Few can explain it.</span></h2>
+    <div class="problem-grid">
+      <article class="card">
+        <p class="card-kicker">Viva season</p>
+        <h3>You submitted AI's code. Now defend it.</h3>
+        <p>The project works. The professor asks <em>"why did you use recursion here?"</em> — and the room goes quiet. Samjho's <strong>Test me</strong> drills the questions before the viva does.</p>
+      </article>
+      <article class="card">
+        <p class="card-kicker">Code review</p>
+        <h3>Junior shipped Copilot's code. Reviewer asks why.</h3>
+        <p>Paste the diff, press the shortcut, walk into the review knowing what every line does — and what breaks if you remove it.</p>
+      </article>
+      <article class="card">
+        <p class="card-kicker">Tutorial hell 2.0</p>
+        <h3>AI gives answers. Nothing builds understanding.</h3>
+        <p>Copy &rarr; paste &rarr; next error. Samjho closes the loop: every answer comes with the why, in the language you think in.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="how" id="how">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>Three steps. No new workflow.</h2>
+    <ol class="steps">
+      <li class="step reveal">
+        <span class="step-num" aria-hidden="true">1</span>
+        <h3>Select code, anywhere</h3>
+        <p>VS Code, Cursor, Chrome, a ChatGPT answer, a Stack Overflow post. If you can select it, Samjho can read it. No shortcut yet? Paste it into the app instead.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-num" aria-hidden="true">2</span>
+        <h3>Press <kbd>Ctrl</kbd>+<kbd>U</kbd></h3>
+        <p>On a Mac that's <kbd>&#8963;</kbd>+<kbd>U</kbd> (Control, not &#8984;U). On Windows, <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>U</kbd>. A quiet panel opens beside your editor and the explanation streams in.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-num" aria-hidden="true">3</span>
+        <h3>Read the why</h3>
+        <p>Ask <em>"why this way?"</em> or <em>"what breaks if I remove it?"</em>. Take <strong>Test me</strong> before the viva. Save the good ones to your Library — it lives on your machine.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Languages -->
+<section class="languages" id="languages">
+  <div class="wrap">
+    <p class="eyebrow">Languages</p>
+    <h2>Explain it in <span class="serif-it">my</span> language.</h2>
+    <p class="section-lede">English-only explanations are why most people skim, ship, and forget. Samjho explains in the language you think in — nine at launch, more every beta week. Try it:</p>
+
+    <div class="lang-demo reveal">
+      <div class="lang-chips" role="group" aria-label="Choose an explanation language">
+        <button class="chip is-active" data-lang="hinglish" type="button" aria-pressed="true">Hinglish</button>
+        <button class="chip" data-lang="hi" type="button" lang="hi" aria-pressed="false">&#2361;&#2367;&#2306;&#2342;&#2368;</button>
+        <button class="chip" data-lang="ta" type="button" lang="ta" aria-pressed="false">&#2980;&#2990;&#3007;&#2994;&#3021;</button>
+        <button class="chip" data-lang="te" type="button" lang="te" aria-pressed="false">&#3212;&#3149;&#3122;&#3137;&#3135;&#3105;&#3137;</button>
+        <button class="chip" data-lang="bn" type="button" lang="bn" aria-pressed="false">&#2476;&#2494;&#2438;&#2434;&#2482;&#2494;</button>
+        <button class="chip" data-lang="mr" type="button" lang="mr" aria-pressed="false">&#2350;&#2352;&#2366;&#2336;&#2368;</button>
+        <button class="chip" data-lang="kn" type="button" lang="kn" aria-pressed="false">&#3221;&#3264;&#3240;&#3265;&#3233;</button>
+        <button class="chip" data-lang="gu" type="button" lang="gu" aria-pressed="false">&#2711;&#2753;&#2716;&#2752;&#2750;&#2724;&#2752;</button>
+        <button class="chip" data-lang="en" type="button" aria-pressed="false">English</button>
+      </div>
+      <div class="lang-panel">
+        <div class="lang-panel-head">
+          <span class="lang-panel-brand">&#2360; Samjho</span>
+          <span class="lang-panel-label" id="lang-label">Hinglish</span>
+        </div>
+        <p class="lang-panel-text" id="lang-text">Same snippet. Nine ways to actually get it. Pick a language above.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Privacy -->
+<section class="privacy" id="privacy">
+  <div class="wrap">
+    <p class="eyebrow">Privacy</p>
+    <h2>Your code is <span class="serif-it">your</span> business.</h2>
+    <ul class="privacy-list">
+      <li class="reveal"><h3>Nothing leaves until you press</h3><p>Samjho sits quiet. No background reading, no auto-upload. Your code moves only when <em>you</em> press the shortcut or the button.</p></li>
+      <li class="reveal"><h3>Sent once, never stored</h3><p>The snippet exists only long enough to be explained. It is never kept on a server and never used for training. Full stop.</p></li>
+      <li class="reveal"><h3>No screen watching</h3><p>The Mac accessibility permission exists for one thing: reading the text you select, when you trigger it. Samjho does not watch keystrokes or record your screen.</p></li>
+      <li class="reveal"><h3>No account needed</h3><p>The browser version needs nothing — no email, no login. The desktop Library is stored locally and you can wipe it anytime.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h2>Free while it's a beta.<br /><span class="serif-it">Student-priced after.</span></h2>
+    <div class="pricing-grid">
+      <article class="card price-card reveal">
+        <p class="price-tier">Browser</p>
+        <p class="price"><span>&#8377;0</span> forever</p>
+        <ul>
+          <li>Paste code, get a short explanation</li>
+          <li>Nothing to install, no account</li>
+          <li>Works on any laptop or phone browser</li>
+        </ul>
+        <button class="btn ghost wide" type="button" id="try-demo-pricing">Try demo mode</button>
+      </article>
+      <article class="card price-card featured reveal">
+        <p class="price-flag">Beta &mdash; free</p>
+        <p class="price-tier">Desktop (Mac &amp; Windows)</p>
+        <p class="price"><span>&#8377;0</span> during beta</p>
+        <ul>
+          <li><kbd>Ctrl</kbd>+<kbd>U</kbd> on any app's selection</li>
+          <li>All nine languages &middot; follow-up questions</li>
+          <li>Test me &middot; local Library</li>
+        </ul>
+        <a class="btn primary wide" href="#get-beta">Join the waitlist</a>
+      </article>
+      <article class="card price-card reveal">
+        <p class="price-tier">Student, after beta</p>
+        <p class="price"><span>&#8377;49</span>/month</p>
+        <ul>
+          <li>Unlimited explanations &middot; viva mode</li>
+          <li>Priority on new languages</li>
+          <li>UPI &middot; cancel anytime</li>
+        </ul>
+        <p class="price-note">Teams pricing lands later. Students should never pay more than one chai a day for understanding.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Get the beta -->
+<section class="getbeta" id="get-beta">
+  <div class="wrap">
+    <p class="eyebrow">Get the beta</p>
+    <h2>Be first in the queue.</h2>
+    <p class="section-lede">Beta builds for Mac (Apple silicon &amp; Intel) and Windows ship to the waitlist first, in order. No spam — one email when it's your turn, one setup tip after.</p>
+
+    <div class="getbeta-grid">
+      <form class="waitlist reveal" id="waitlist-form" novalidate>
+        <label class="waitlist-label" for="waitlist-email">Email</label>
+        <div class="waitlist-row">
+          <input id="waitlist-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@college.edu" required />
+          <button class="btn primary" type="submit">Join the waitlist</button>
+        </div>
+        <p class="waitlist-note" id="waitlist-note">Preview build: signups save in this browser only — connect a backend (Supabase) to collect them for real.</p>
+      </form>
+
+      <div class="dl reveal">
+        <div class="dl-row">
+          <span class="dl-os" id="dl-os">Your computer</span>
+          <span class="dl-hint">We'll pick the right build when the beta opens.</span>
+        </div>
+        <div class="dl-cards">
+          <div class="dl-card"><p class="dl-name">Mac</p><p class="dl-sub">Apple silicon</p><p class="dl-soon">ships with beta</p></div>
+          <div class="dl-card"><p class="dl-name">Mac</p><p class="dl-sub">Intel</p><p class="dl-soon">ships with beta</p></div>
+          <div class="dl-card"><p class="dl-name">Windows</p><p class="dl-sub">10 &amp; 11 &middot; x64</p><p class="dl-soon">ships with beta</p></div>
+        </div>
+        <div class="dl-install">
+          <p class="dl-install-title">The smooth path, on launch day</p>
+          <div class="dl-cmd"><code id="install-cmd">curl -fsSL https://samjho.app/install.sh | bash</code><button class="btn ghost sm" type="button" id="copy-install">Copy</button></div>
+          <p class="dl-install-note">The one-liner will verify the SHA-256 checksum and signature before installing anything. Until Apple notarization lands, macOS will show one <em>Open Anyway</em> step — we'll walk you through it.</p>
+        </div>
+        <p class="dl-browser">No download? <button class="linklike" type="button" id="try-demo-dl">Use demo mode in your browser</button> — paste code, get an explanation, nothing to install.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap wrap-narrow">
+    <p class="eyebrow">FAQ</p>
+    <h2>Stuck? Answers.</h2>
+    <details class="qa reveal">
+      <summary>Is my code sent to a server?</summary>
+      <p>Only the snippet you selected, only when you press the shortcut or the button — and only long enough to be explained. It is never stored or trained on.</p>
+    </details>
+    <details class="qa reveal">
+      <summary>Which languages are in, and which are next?</summary>
+      <p>Hindi, Hinglish, Tamil, Telugu, Bengali, Marathi, Kannada, Gujarati and English at launch. Malayalam, Punjabi and Odia are queued for beta weeks. Ask for yours — waitlist votes count.</p>
+    </details>
+    <details class="qa reveal">
+      <summary>Does Samjho watch my screen?</summary>
+      <p>No. On Mac, the accessibility permission lets Samjho read the text you select when you trigger it. It does not watch keystrokes, record the screen, or read anything in the background.</p>
+    </details>
+    <details class="qa reveal">
+      <summary>Windows needs it too?</summary>
+      <p>Windows 10 and 11, x64. It ships as a portable app — if your browser warns, choose Keep; if Windows says it protected your PC, choose More info, then Run anyway. SHA-256 checksums will be published with the release.</p>
+    </details>
+    <details class="qa reveal">
+      <summary>What does it cost after the beta?</summary>
+      <p>Browser stays free. Desktop gets a student plan at &#8377;49/month and a team plan later — you'll hear it from us first, in plain words, before anything changes.</p>
+    </details>
+    <details class="qa reveal">
+      <summary>Can professors detect Samjho?</summary>
+      <p>Samjho doesn't write code — it explains the code you already have. If you understood it, the viva will show it. That's the whole point.</p>
+    </details>
+    <details class="qa reveal">
+      <summary>Who is building this?</summary>
+      <p>A small team in Bengaluru that learned to code on borrowed laptops and wants the next million to actually understand what they ship. Say hello: <a href="mailto:hello@samjho.app">hello@samjho.app</a></p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <p class="brand-name">&#2360; Samjho</p>
+      <p>Made with chai in Bengaluru, India.</p>
+    </div>
+    <div class="foot-links">
+      <a href="#how">How it works</a>
+      <a href="#languages">Languages</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#get-beta">Get the beta</a>
+    </div>
+    <p class="foot-fine">&copy; <span id="year">2026</span> Samjho (beta) &middot; AI likhta hai. Tum samjho.</p>
+  </div>
+</footer>
+
+<!-- Demo modal -->
+<div class="modal" id="demo-modal" hidden>
+  <div class="modal-backdrop" data-close-demo></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="demo-title">
+    <div class="modal-head">
+      <h3 id="demo-title">Try Samjho <span class="badge">Demo mode &mdash; runs in your browser, no AI, no server</span></h3>
+      <button class="modal-x" type="button" data-close-demo aria-label="Close demo">&times;</button>
+    </div>
+    <p class="modal-sub">In demo mode I explain the sample below (it's the same <code>retry</code> helper from the page). The real beta explains <em>your</em> code — <a href="#get-beta" data-close-demo>join the waitlist</a> for that.</p>
+    <pre class="demo-code" id="demo-input" contenteditable="true" spellcheck="false"><code><span class="k">async function</span> <span class="f">retry</span>(fn, tries = <span class="n">3</span>) {
+  <span class="k">try</span> {
+    <span class="k">return</span> <span class="k">await</span> fn();
+  } <span class="k">catch</span> (err) {
+    <span class="k">if</span> (tries &lt;= <span class="n">1</span>) <span class="k">throw</span> err;
+    <span class="k">return</span> <span class="f">retry</span>(fn, tries - <span class="n">1</span>);
+  }
+}</code></pre>
+    <div class="demo-controls">
+      <div class="lang-chips demo-chips" role="group" aria-label="Explanation language">
+        <button class="chip is-active" data-dlang="hinglish" type="button" aria-pressed="true">Hinglish</button>
+        <button class="chip" data-dlang="hi" type="button" lang="hi" aria-pressed="false">&#2361;&#2367;&#2306;&#2342;&#2368;</button>
+        <button class="chip" data-dlang="ta" type="button" lang="ta" aria-pressed="false">&#2980;&#2990;&#3007;&#2994;&#3021;</button>
+        <button class="chip" data-dlang="te" type="button" lang="te" aria-pressed="false">&#3212;&#3149;&#3122;&#3137;&#3135;&#3105;&#3137;</button>
+        <button class="chip" data-dlang="en" type="button" aria-pressed="false">English</button>
+      </div>
+      <button class="btn primary" type="button" id="demo-run">Samjhao &rarr;</button>
+    </div>
+    <div class="demo-out" id="demo-out" hidden>
+      <div class="lang-panel-head"><span class="lang-panel-brand">&#2360; Samjho</span><span class="lang-panel-label" id="demo-lang-label">Hinglish</span></div>
+      <p class="lang-panel-text" id="demo-text"></p>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
