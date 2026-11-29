@@ -1,4 +1,4 @@
-/* Samjho landing page — plain JS, no build step.
+/* Codelore landing page — plain JS, no build step.
    TODO(deploy): wire the waitlist to a backend (Supabase `waitlist` table works
    well), and point dl-cards at real release URLs when beta builds exist. */
 
@@ -128,7 +128,7 @@
     document.body.style.overflow = "hidden";
     toast(
       source === "egg"
-        ? "You found it — Ctrl+U is Samjho's whole soul. (I borrowed it from view-source. 😄)"
+        ? "You found it — Ctrl+U is Codelore's whole soul. (I borrowed it from view-source. 😄)"
         : "Demo mode — same flow as the beta, just smaller."
     );
     $("#demo-input").focus();
@@ -212,13 +212,13 @@
         return;
       }
       try {
-        const list = JSON.parse(localStorage.getItem("samjho-waitlist") || "[]");
+        const list = JSON.parse(localStorage.getItem("codelore-waitlist") || "[]");
         if (!list.includes(email)) list.push(email);
-        localStorage.setItem("samjho-waitlist", JSON.stringify(list));
+        localStorage.setItem("codelore-waitlist", JSON.stringify(list));
       } catch (_) { /* private mode etc. — still show success */ }
       toast("You're on the list ✦ " + email);
       form.reset();
-      $("#waitlist-note").textContent = "Saved in this browser (" + (JSON.parse(localStorage.getItem("samjho-waitlist") || "[]").length) + " signup" + (JSON.parse(localStorage.getItem("samjho-waitlist") || "[]").length === 1 ? "" : "s") + " so far). Connect Supabase to collect for real.";
+      $("#waitlist-note").textContent = "Saved in this browser (" + (JSON.parse(localStorage.getItem("codelore-waitlist") || "[]").length) + " signup" + (JSON.parse(localStorage.getItem("codelore-waitlist") || "[]").length === 1 ? "" : "s") + " so far). Connect Supabase to collect for real.";
     });
   }
 
